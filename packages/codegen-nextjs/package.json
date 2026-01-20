@@ -1,0 +1,19 @@
+{
+  "name": "@figma2web/codegen-nextjs",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@figma2web/core": "file:../core",
+    "jszip": "^3.10.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/jszip": "^3.4.0"
+  }
+}

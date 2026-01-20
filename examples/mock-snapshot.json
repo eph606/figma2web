@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "0.1",
+  "id": "demo-snapshot-1",
+  "name": "Demo Landing Page",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Home",
+      "route": "/"
+    },
+    {
+      "id": "page-about",
+      "name": "About",
+      "route": "/about"
+    }
+  ],
+  "rootNodesByPage": {
+    "page-home": "frame-home",
+    "page-about": "frame-about"
+  },
+  "nodes": {
+    "frame-home": {
+      "id": "frame-home",
+      "type": "Frame",
+      "name": "Home Page",
+      "children": ["header-1", "hero-1", "cta-1"],
+      "layout": {
+        "mode": "flex",
+        "flex": {
+          "direction": "column",
+          "gap": 0,
+          "align": "stretch",
+          "justify": "start",
+          "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 }
+        },
+        "size": { "width": 1200, "height": "hug" }
+      },
+      "style": {
+        "background": { "type": "solid", "value": "#ffffff" }
+      }
+    },
+    "header-1": {
+      "id": "header-1",
+      "type": "Frame",
+      "name": "Header",
+      "children": ["logo-1", "nav-1"],
+      "layout": {
+        "mode": "flex",
+        "flex": {
+          "direction": "row",
+          "gap": 24,
+          "align": "center",
+          "justify": "space-between",
+          "padding": { "top": 20, "right": 40, "bottom": 20, "left": 40 }
+        },
+        "size": { "width": "fill", "height": "hug" }
+      },
+      "style": {
+        "background": { "type": "solid", "value": "#f8fafc" },
+        "border": { "width": 1, "color": "#e2e8f0", "style": "solid" }
+      }
+    },
+    "logo-1": {
+      "id": "logo-1",
+      "type": "Text",
+      "name": "Logo",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 24,
+        "fontWeight": 700,
+        "color": "#1e293b"
+      },
+      "content": {
+        "text": "Figma2Web"
+      }
+    },
+    "nav-1": {
+      "id": "nav-1",
+      "type": "Frame",
+      "name": "Navigation",
+      "children": ["nav-link-1", "nav-link-2"],
+      "layout": {
+        "mode": "flex",
+        "flex": {
+          "direction": "row",
+          "gap": 32,
+          "align": "center",
+          "justify": "start",
+          "padding": { "top": 0, "right": 0, "bottom": 0, "left": 0 }
+        },
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {}
+    },
+    "nav-link-1": {
+      "id": "nav-link-1",
+      "type": "Text",
+      "name": "Home Link",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 500,
+        "color": "#475569"
+      },
+      "content": {
+        "text": "Home"
+      }
+    },
+    "nav-link-2": {
+      "id": "nav-link-2",
+      "type": "Text",
+      "name": "About Link",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 500,
+        "color": "#475569"
+      },
+      "content": {
+        "text": "About"
+      }
+    },
+    "hero-1": {
+      "id": "hero-1",
+      "type": "Frame",
+      "name": "Hero Section",
+      "children": ["hero-title", "hero-subtitle"],
+      "layout": {
+        "mode": "flex",
+        "flex": {
+          "direction": "column",
+          "gap": 24,
+          "align": "center",
+          "justify": "center",
+          "padding": { "top": 80, "right": 40, "bottom": 80, "left": 40 }
+        },
+        "size": { "width": "fill", "height": 400 }
+      },
+      "style": {
+        "background": { "type": "solid", "value": "#0f172a" }
+      }
+    },
+    "hero-title": {
+      "id": "hero-title",
+      "type": "Text",
+      "name": "Hero Title",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 48,
+        "fontWeight": 800,
+        "color": "#ffffff",
+        "textAlign": "center"
+      },
+      "content": {
+        "text": "Turn Figma into Web"
+      }
+    },
+    "hero-subtitle": {
+      "id": "hero-subtitle",
+      "type": "Text",
+      "name": "Hero Subtitle",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": 600, "height": "hug" }
+      },
+      "style": {
+        "fontSize": 20,
+        "fontWeight": 400,
+        "color": "#94a3b8",
+        "textAlign": "center",
+        "lineHeight": 1.6
+      },
+      "content": {
+        "text": "Import your Figma designs and instantly get hosted websites plus downloadable Next.js projects."
+      }
+    },
+    "cta-1": {
+      "id": "cta-1",
+      "type": "Frame",
+      "name": "CTA Button",
+      "children": ["cta-text"],
+      "layout": {
+        "mode": "flex",
+        "flex": {
+          "direction": "row",
+          "gap": 0,
+          "align": "center",
+          "justify": "center",
+          "padding": { "top": 16, "right": 32, "bottom": 16, "left": 32 }
+        },
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {
+        "background": { "type": "solid", "value": "#3b82f6" },
+        "radius": 8
+      }
+    },
+    "cta-text": {
+      "id": "cta-text",
+      "type": "Text",
+      "name": "CTA Text",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "hug", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 16,
+        "fontWeight": 600,
+        "color": "#ffffff"
+      },
+      "content": {
+        "text": "Get Started"
+      }
+    },
+    "frame-about": {
+      "id": "frame-about",
+      "type": "Frame",
+      "name": "About Page",
+      "children": ["about-header", "about-content"],
+      "layout": {
+        "mode": "flex",
+        "flex": {
+          "direction": "column",
+          "gap": 40,
+          "align": "stretch",
+          "justify": "start",
+          "padding": { "top": 40, "right": 40, "bottom": 40, "left": 40 }
+        },
+        "size": { "width": 1200, "height": "hug" }
+      },
+      "style": {
+        "background": { "type": "solid", "value": "#ffffff" }
+      }
+    },
+    "about-header": {
+      "id": "about-header",
+      "type": "Text",
+      "name": "About Header",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "fill", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 36,
+        "fontWeight": 700,
+        "color": "#1e293b",
+        "textAlign": "center"
+      },
+      "content": {
+        "text": "About Figma2Web"
+      }
+    },
+    "about-content": {
+      "id": "about-content",
+      "type": "Text",
+      "name": "About Content",
+      "children": [],
+      "layout": {
+        "mode": "flex",
+        "size": { "width": "fill", "height": "hug" }
+      },
+      "style": {
+        "fontSize": 18,
+        "fontWeight": 400,
+        "color": "#475569",
+        "lineHeight": 1.7
+      },
+      "content": {
+        "text": "Figma2Web is a production-minded system that bridges the gap between design and development. It extracts your Figma designs and prototype interactions into a normalized format, then generates both hosted websites and downloadable Next.js projects."
+      }
+    }
+  },
+  "assets": {},
+  "interactions": [
+    {
+      "id": "interaction-1",
+      "trigger": "onClick",
+      "sourceNodeId": "nav-link-2",
+      "action": {
+        "type": "navigate",
+        "toRoute": "/about"
+      }
+    },
+    {
+      "id": "interaction-2",
+      "trigger": "onClick",
+      "sourceNodeId": "nav-link-1",
+      "action": {
+        "type": "navigate",
+        "toRoute": "/"
+      }
+    },
+    {
+      "id": "interaction-3",
+      "trigger": "onClick",
+      "sourceNodeId": "cta-1",
+      "action": {
+        "type": "navigate",
+        "toRoute": "/about"
+      }
+    }
+  ],
+  "breakpoints": [
+    { "name": "mobile", "minWidth": 375 },
+    { "name": "tablet", "minWidth": 768 },
+    { "name": "desktop", "minWidth": 1280 }
+  ],
+  "createdAt": "2024-01-20T10:00:00.000Z"
+}

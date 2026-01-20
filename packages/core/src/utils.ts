@@ -1,0 +1,70 @@
+// Utility functions for color conversion, typography mapping, etc.
+
+export function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result ? {
+    r: parseInt(result[1], 16),
+    g: parseInt(result[2], 16),
+    b: parseInt(result[3], 16)
+  } : null;
+}
+
+export function rgbToHex(r: number, g: number, b: number): string {
+  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+export function figmaColorToHex(figmaColor: { r: number; g: number; b: number; a?: number }): string {
+  const r = Math.round(figmaColor.r * 255);
+  const g = Math.round(figmaColor.g * 255);
+  const b = Math.round(figmaColor.b * 255);
+  return rgbToHex(r, g, b);
+}
+
+// Font mapping from Figma fonts to web-safe fallbacks
+export const FONT_FALLBACKS: Record<string, string> = {
+  "Inter": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  "Roboto": "Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  "Open Sans": "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  "Helvetica": "Helvetica, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  "Arial": "Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  "Times New Roman": "'Times New Roman', Times, serif",
+  "Georgia": "Georgia, Times, serif",
+  "Courier New": "'Courier New', Courier, monospace",
+  "Monaco": "Monaco, 'Courier New', Courier, monospace"
+};
+
+export function mapFigmaFontToWebFont(figmaFont: string): string {
+  return FONT_FALLBACKS[figmaFont] || `${figmaFont}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`;
+}
+
+export function generateSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function generateId(): string {
+  return Math.random().toString(36).substr(2, 9);
+}
+
+export function sanitizeFileName(name: string): string {
+  return name.replace(/[^a-z0-9.-]/gi, '_');
+}
+
+// Convert Figma constraints to CSS responsive behavior
+export function figmaConstraintsToCSS(constraints: any): Record<string, string> {
+  const styles: Record<string, string> = {};
+  
+  // This is a simplified version - in a real implementation,
+  // you'd need to handle Figma's constraint system more thoroughly
+  if (constraints?.horizontal === "STRETCH") {
+    styles.width = "100%";
+  }
+  
+  if (constraints?.vertical === "STRETCH") {
+    styles.height = "100%";
+  }
+  
+  return styles;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Figma2Web",
+  "id": "figma2web",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["*"],
+    "reasoning": "This plugin needs to upload extracted Figma design data to the Figma2Web backend server for processing and conversion to web projects."
+  }
+}
